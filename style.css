@@ -1,0 +1,243 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* 深色聖誕背景 - 深綠到深藍漸層 */
+    background: linear-gradient(135deg, #0a3d2c 0%, #1a1a3e 50%, #0f1419 100%);
+    font-family: 'Microsoft JhengHei', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 聖誕雪花動畫背景 */
+body::before {
+    content: "❄️ ⭐ 🎄 ❄️ ⭐ 🎄 ❄️ ⭐ 🎄 ❄️ ⭐ 🎄";
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 200%;
+    font-size: 30px;
+    opacity: 0.3;
+    animation: snowfall 20s linear infinite;
+    pointer-events: none;
+}
+
+body::after {
+    content: "🎁 🔔 ⛄ 🎁 🔔 ⛄ 🎁 🔔 ⛄ 🎁 🔔 ⛄";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 200%;
+    font-size: 25px;
+    opacity: 0.2;
+    animation: snowfall 25s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateX(0) translateY(0);
+    }
+    to {
+        transform: translateX(-50%) translateY(100vh);
+    }
+}
+
+#gameContainer {
+    position: relative;
+    width: 1200px;  /* 從 800px 改為 1200px */
+    height: 600px;  /* 從 400px 改為 600px */
+    /* 深色遊戲背景帶聖誕氛圍 */
+    background: linear-gradient(180deg, #1a0f2e 0%, #2d1b3d 50%, #1a0f2e 100%);
+    border: 5px solid #c9a227;
+    box-shadow: 0 0 30px rgba(201, 162, 39, 0.5), 
+                inset 0 0 50px rgba(139, 0, 0, 0.3);
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* UI 顯示層 */
+.ui-layer {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    pointer-events: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.mode-label {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+
+.progress-container {
+    margin: 5px 0;
+    width: 250px;
+}
+
+.progress-label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 25px;
+    background-color: rgba(30, 30, 30, 0.8);
+    border: 2px solid #c9a227;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5),
+                0 0 10px rgba(201, 162, 39, 0.3);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    transition: width 0.3s ease, background 0.3s ease;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.progress-bar-fill.hell-mode {
+    background: linear-gradient(90deg, #f44336, #ff5722);
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+}
+
+.progress-bar-fill.buff-mode {
+    background: linear-gradient(90deg, #ffd700, #ffeb3b);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+/* 彈出視窗 (轉盤/訊息) */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+                rgba(10, 61, 44, 0.95) 0%, 
+                rgba(26, 26, 62, 0.95) 50%, 
+                rgba(15, 20, 25, 0.95) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+h1 {
+    margin: 10px 0;
+    color: #ffd700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8),
+                 0 0 20px rgba(255, 215, 0, 0.6);
+    font-size: 36px;
+}
+
+/* 聖誕裝飾文字效果 */
+h1::before {
+    content: "🎄 ";
+}
+
+h1::after {
+    content: " 🎄";
+}
+
+p {
+    font-size: 20px;
+    margin: 20px;
+    line-height: 1.5;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: white;
+    border: 3px solid #ffd700;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff0000 0%, #c41e3a 100%);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.6),
+                0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+/* 轉盤特定樣式 */
+.roulette-box {
+    border: 3px solid #ffd700;
+    padding: 20px;
+    width: 80%;
+    background: linear-gradient(135deg, 
+                rgba(26, 26, 62, 0.9) 0%, 
+                rgba(15, 20, 25, 0.9) 100%);
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.roulette-item {
+    font-size: 28px;
+    color: #00e5ff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+
+.shield-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: gold;
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 10px gold;
+}
+
+/* 聖誕星光閃爍效果 */
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.ui-layer::before {
+    content: "⭐";
+    position: absolute;
+    top: -10px;
+    right: -30px;
+    font-size: 20px;
+    animation: sparkle 2s ease-in-out infinite;
+}

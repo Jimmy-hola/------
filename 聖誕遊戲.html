@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>怪獸PY號</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gameContainer">
+    <canvas id="gameCanvas" width="1200" height="600"></canvas>
+    
+    <div class="ui-layer">
+        <div id="modeDisplay" class="mode-label">👼 天堂模式</div>
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+        </div>
+        <div>懲罰點數: <span id="punishDisplay">0</span>/10</div>
+        <div id="shieldDisplay" style="display:none; color: gold; margin-top:5px;">🛡️ 防護罩: <span id="shieldCount">5</span></div>
+    </div>
+
+    <div id="overlay">
+        <h1 id="overlayTitle">怪獸PY號出發！</h1>
+        <div id="rouletteContainer" style="display:none;" class="roulette-box">
+            <div>懲罰轉盤</div>
+            <div id="rouletteResult" class="roulette-item">?</div>
+        </div>
+        <p id="overlayMessage">過關才有天堂禮物歐！</p> 
+        <button id="actionBtn">開始遊戲</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
